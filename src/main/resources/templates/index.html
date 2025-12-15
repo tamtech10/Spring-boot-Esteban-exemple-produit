@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"> <!ovo povezuje thymeleaf i html>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<!--<h1>Spring</h1>-->
+<!--<h2>Prenom : <span th:text="${prenom}">Hello</span></h2>-->
+<!--&lt;!&ndash; <div th:text="${prenom}"></div> &ndash;&gt;-->
+<!--<div th:if="${pays} == 'france' ">France</div>-->
+<div>
+    <h2>Mes produits: </h2>
+<!--    <button type="button" th:href=""-->
+    <h3>Id du produit: <span th:text="${produit.id}"></span></h3>
+    <p>Nom du produit: <span th:text="${produit.nom}"></span> </p>
+<!--    <p>Description du produit: <span th:text="${produit.description}"></span> </p>-->
+    <a th:href="@{/detail/{id}(id=${produit.id})}"> Details du produit</a>
+</div>
+<!--<a th:href="@{/test}">Lien</a>-->
+<!--<div th:each="number: ${numbers}">-->
+<!--    <h1>Mon numero est <span th:text="${number}"></span></h1>-->
+<!--</div>-->
+<div>******************************</div>
+<h3>Ma liste de produit est: </h3>
+<div th:each="prod: ${Produit}">
+<!--    nazoves kako hoces elemente iz liste pa pises njegov id iz controller-->
+    <div style ="background-color: pink;">
+    <h1><span th:text="${prod.id}"></span></h1>
+    <p><span th:text="${prod.nom}"></span></p>
+    <p><span th:text="${prod.description}"></span></p></div>
+</div>
+
+<div th:each="number : ${numbers}">
+    <p th:if="${number % 2 == 0}"><span th:text="${number}"></span>Est pair</p>
+    <p th:unless="${number} % 2 == 0"><span th:text="${number}"></span>Est impair</p>
+</div>
+</body>
+</html>

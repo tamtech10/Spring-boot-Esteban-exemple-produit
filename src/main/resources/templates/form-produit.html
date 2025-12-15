@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/add-produit}" th:object="${produit}" method="post">
+    <label for="id">ID:</label>
+    <input type="number" th:field="*{id}" id="id">
+<!--    nas object je prazan objekat koji smo kreirali u GetFormProduit-->
+<!--    i bice ispunjen onime sto korisnik kuca u field-->
+    <label for="nom">Nom: </label>
+    <input type="text" th:field="*{nom}" id="nom">
+    <label for="description">Description: </label>
+    <input type="text" th:field="*{description}" id="description">
+    <button type="submit">Envoyer</button>
+</form>
+</body>
+</html>
